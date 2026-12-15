@@ -97,7 +97,8 @@ NEW_PROFILE_COLUMNS = {
 
 
 def path() -> str:
-    return os.getenv("CAREER_DB", str(ROOT / "data" / "career.db"))
+    return os.getenv("CAREER_DB") or str(
+        Path(os.getenv("RAILWAY_VOLUME_MOUNT_PATH") or ROOT / "data") / "career.db")
 
 
 def now() -> str:

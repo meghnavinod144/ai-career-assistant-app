@@ -68,6 +68,8 @@ def _every_minute() -> None:
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     db.setup()
+    for name in auth.missing_settings():
+        briefing.log.error("Sign-up is closed: %s is not set", name)
     if os.getenv("CAREER_JOBS_AUTO", "1") != "0":
         threading.Thread(target=_daily_jobs, daemon=True).start()
     if os.getenv("CAREER_CLOCK", "1") != "0":
@@ -141,6 +143,7 @@ class SignUp(BaseModel):
     name: str = Field(max_length=100)
     email: str = Field(max_length=254)
     password: str = Field(max_length=200)
+    invite: str = Field(default="", max_length=100)
 
 
 class SignIn(BaseModel):
@@ -160,7 +163,7 @@ def _start(request: Request, response: Response, user: dict) -> dict:
 
 
 def _guard(request: Request) -> str:
-    client = request.client.host if request.client else "unknown"
+    client = auth.visitor(request.headers, request.client.host if request.client else "unknown")
     if auth.locked_out(client):
         raise HTTPException(429, "Too many tries. Wait 15 minutes and try again.")
     return client
@@ -169,6 +172,11 @@ def _guard(request: Request) -> str:
 @app.post("/api/signup")
 def sign_up(body: SignUp, request: Request, response: Response):
     client = _guard(request)
+    if auth.missing_settings():
+        raise HTTPException(503, "Sign-up isn't open yet.")
+    if not auth.invited(body.invite):
+        auth.record_failure(client)
+        raise HTTPException(403, "That invite code isn't right.")
     try:
         user = accounts.create_account(body.name, body.email, body.password)
     except accounts.AccountError:
@@ -603,7 +611,7 @@ def job_ad(job_id: str, user: User):
 
 @app.get("/api/health")
 def health():
-    return {"ok": True}
+    return {"ok": True, "invite": auth.invite_needed()}
 
 
 @app.get("/{path:path}")

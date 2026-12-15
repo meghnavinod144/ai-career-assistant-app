@@ -13,6 +13,29 @@ jobs:
       - run: ruff check .
       - run: pytest -q
       - uses: actions/setup-node@v4
-        with: { node-version: "22" }
+        with: { node-version: "24" }
       - run: npm ci && npm run build
         working-directory: web
+  online:
+    # Builds the server as it runs online, with storage owned by root, and tries to join.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t app .
+      - run: |
+          docker volume create store
+          docker run -d --name app -p 9000:9000 -v store:/store -e PORT=9000 \
+            -e RAILWAY_ENVIRONMENT_NAME=test -e RAILWAY_VOLUME_MOUNT_PATH=/store \
+            -e CAREER_INVITE_CODE=made-up-code -e CAREER_SESSION_SECRET=made-up-for-tests-only \
+            -e CAREER_JOBS_AUTO=0 app
+          for i in $(seq 30); do curl -sf localhost:9000/api/health && break; sleep 1; done
+          join() { curl -s -o /dev/null -w '%{http_code}' localhost:9000/api/signup \
+            -H 'X-Career-App: 1' -H 'Content-Type: application/json' \
+            -d "{\"name\":\"Asha\",\"email\":\"$1\",\"password\":\"made-up-for-tests\",\"invite\":\"$2\"}"; }
+          test "$(join a@example.com wrong)" = 403
+          test "$(join a@example.com made-up-code)" = 200
+          test "$(docker exec app stat -c %U /store/career.db)" = runner
+          docker restart app && sleep 5
+          test "$(join a@example.com made-up-code)" = 400
+      - if: always()
+        run: docker logs app

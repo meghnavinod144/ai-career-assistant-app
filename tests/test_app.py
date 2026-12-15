@@ -224,3 +224,38 @@ def test_only_the_phone_apps_may_call_from_elsewhere(asha):
         got = asha.options("/api/signin", headers={"Origin": origin} | asked)
         assert ("access-control-allow-origin" in got.headers) == allowed
         assert "access-control-allow-credentials" not in got.headers
+
+
+def join(code="", email="b@example.com", ip="1.1.1.1"):
+    client = TestClient(app, headers=HEADERS | {"X-Real-IP": ip})
+    return client.post("/api/signup", json={"name": "Binu", "email": email, "invite": code,
+                                            "password": "made-up-for-tests"})
+
+
+def go_online(monkeypatch):
+    monkeypatch.setenv("RAILWAY_ENVIRONMENT_NAME", "production")
+    monkeypatch.setenv("RAILWAY_VOLUME_MOUNT_PATH", "/store")
+    monkeypatch.setenv("CAREER_INVITE_CODE", "Made-up-code")
+
+
+def test_online_sign_up_needs_the_invite_code(monkeypatch):
+    go_online(monkeypatch)
+    assert join().status_code == join("wrong").status_code == 403
+    assert join(" made-up-CODE ").status_code == 200
+    assert TestClient(app).get("/api/health").json()["invite"] is True
+
+
+def test_online_sign_up_stays_closed_until_it_is_safe(monkeypatch):
+    for name in ("CAREER_INVITE_CODE", "CAREER_SESSION_SECRET", "RAILWAY_VOLUME_MOUNT_PATH"):
+        go_online(monkeypatch)
+        monkeypatch.setenv("CAREER_SESSION_SECRET", "made-up-for-tests-only")
+        monkeypatch.delenv(name)
+        assert join("made-up-code").status_code == 503
+
+
+def test_one_persons_wrong_codes_do_not_lock_out_others(monkeypatch):
+    go_online(monkeypatch)
+    for _ in range(8):
+        join("wrong", ip="1.1.1.1")
+    assert join("made-up-code", ip="1.1.1.1").status_code == 429
+    assert join("made-up-code", ip="2.2.2.2").status_code == 200

@@ -55,6 +55,12 @@ CAREER_PYTHON=.venv/bin/python ./start.sh
 
 Open http://127.0.0.1:8020.
 
+## Put it online
+
+The `Dockerfile` works on [Railway](https://railway.com). Add a volume, so accounts survive updates, and set
+`GOOGLE_API_KEY`, `CAREER_SESSION_SECRET` and `CAREER_INVITE_CODE`. On a Mac, `./online-settings.sh` makes and
+copies all three. Online, nobody can join without the invite code, and sign-up stays closed if a setting is missing.
+
 ## Android and iPhone apps
 
 `web/android` and `web/ios` are real app projects made with [Capacitor](https://capacitorjs.com). They use the

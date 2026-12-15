@@ -25,6 +25,35 @@ _fallback_secret = secrets.token_hex(32)
 _failures: dict[str, list[float]] = {}
 
 
+def online() -> bool:
+    """True on Railway, where strangers can reach the app."""
+    return bool(os.getenv("RAILWAY_ENVIRONMENT_NAME"))
+
+
+def invite_needed() -> bool:
+    return online() or bool(os.getenv("CAREER_INVITE_CODE"))
+
+
+def missing_settings() -> list[str]:
+    """What must be set before anyone may join online. On a laptop, nothing is needed."""
+    if not online():
+        return []
+    needed = ("CAREER_INVITE_CODE", "CAREER_SESSION_SECRET", "RAILWAY_VOLUME_MOUNT_PATH")
+    return [name for name in needed if not os.getenv(name)]
+
+
+def invited(code: str) -> bool:
+    if not invite_needed():
+        return True
+    expected = os.getenv("CAREER_INVITE_CODE", "")
+    return bool(expected) and hmac.compare_digest(code.strip().lower().encode(),
+                                                  expected.strip().lower().encode())
+
+
+def visitor(headers, address: str) -> str:
+    """Railway stands between the visitor and the app, and passes on their real address."""
+    return (headers.get("x-real-ip") if online() else None) or address
+
 
 def _secret() -> bytes:
     return (os.getenv("CAREER_SESSION_SECRET") or _fallback_secret).encode()

@@ -72,9 +72,10 @@ export function Landing() {
 }
 
 export function SignIn({ fresh, onDone }) {
-  const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const [form, setForm] = useState({ name: "", email: "", password: "", invite: "" });
+  const [invite, setInvite] = useState(false);
   const { busy, problem, run, setProblem } = useTask();
-  useEffect(() => setProblem(""), [fresh]);
+  useEffect(() => { setProblem(""); if (fresh) api("health").then((h) => setInvite(h.invite)).catch(() => {}); }, [fresh]);
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
   const submit = (e) => { e.preventDefault(); run("go", async () => { await api(fresh ? "signup" : "signin", { body: form }); await onDone(); }); };
   return (
@@ -87,6 +88,7 @@ export function SignIn({ fresh, onDone }) {
           {fresh && <label className="field">Your name<input autoComplete="name" required value={form.name} onChange={set("name")} /></label>}
           <label className="field">Email<input type="email" autoComplete="email" required value={form.email} onChange={set("email")} /></label>
           <label className="field">Password<input type="password" required minLength={fresh ? 10 : 1} autoComplete={fresh ? "new-password" : "current-password"} value={form.password} onChange={set("password")} />{fresh && <span className="note">At least 10 characters</span>}</label>
+          {fresh && invite && <label className="field">Invite code<input required autoComplete="off" autoCapitalize="none" value={form.invite} onChange={set("invite")} /><span className="note">Ask the person who shared this app with you</span></label>}
           <Problem text={problem} />
           <button className="main big" disabled={!!busy}>{busy ? "One moment" : fresh ? "Create account" : "Sign in"}</button>
           <p className="swap">{fresh ? "Already have an account?" : "New here?"} <a href={fresh ? "#signin" : "#signup"}>{fresh ? "Sign in" : "Create an account"}</a></p>
