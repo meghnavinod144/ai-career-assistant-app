@@ -1,0 +1,9 @@
+.env
+data
+.git
+web/node_modules
+web/dist
+web/dist-phone
+web/android
+web/ios
+**/__pycache__

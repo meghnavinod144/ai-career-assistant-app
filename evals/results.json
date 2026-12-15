@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-15T16:37:28+00:00",
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemini-3.5-flash-lite"
+  ],
+  "cases": [
+    {
+      "id": "ml-delay",
+      "result": "pass",
+      "lost": [],
+      "added": [],
+      "seconds": 4.4,
+      "text": "Hi, I wanted to let you know that the testing is not finished yet. I need one more day to complete it.",
+      "meaning": "ഹലോ, ടെസ്റ്റിംഗ് ഇതുവരെ പൂർത്തിയായിട്ടില്ല എന്ന് നിങ്ങളെ അറിയിക്കാൻ ആഗ്രഹിക്കുന്നു. ഇത് പൂർത്തിയാക്കാൻ എനിക്ക് ഒരു ദിവസം കൂടി ആവശ്യമാണ്.",
+      "input_language": "Malayalam",
+      "missing": [],
+      "promises": [
+        {
+          "title": "Complete testing",
+          "person": "Manager",
+          "day": "2026-12-16"
+        }
+      ],
+      "check_numbers": []
+    },
+    {
+      "id": "manglish-leave",
+      "result": "pass",
+      "lost": [],
+      "added": [],
+      "seconds": 7.2,
+      "text": "Subject: Leave request for tomorrow\n\nHi [name],\n\nI would like to request leave for tomorrow. Anu will be covering my work.\n\nBest regards,\n\nEval Person",
+      "meaning": "vishayam: naalekku leave venam\n\nhi [name],\n\nnaalekku leave venamennu chodikkuunnu. ente joli anu nokkuum.\n\nsnehamode,\n\nEval Person",
+      "input_language": "Malayalam",
+      "missing": [
+        "The name of the person you are emailing"
+      ],
+      "promises": [],
+      "check_numbers": []
+    },
+    {
+      "id": "hi-meeting",
+      "result": "pass",
+      "lost": [],
+      "added": [],
+      "seconds": 9.7,
+      "text": "Can we move the meeting to 3 to 5? I have another call.",
+      "meaning": "क्या हम मीटिंग को 3 से 5 बजे तक शिफ्ट कर सकते हैं? मेरी एक और कॉल है।",
+      "input_language": "Hindi",
+      "missing": [],
+      "promises": [],
+      "check_numbers": []
+    },
+    {
+      "id": "ta-done",
+      "result": "pass",
+      "lost": [],
+      "added": [],
+      "seconds": 54.5,
+      "text": "I have finished the report. Could you please review it?",
+      "meaning": "நான் அறிக்கையை முடித்துவிட்டேன். தயவுசெய்து அதைப் பார்க்க முடியுமா?",
+      "input_language": "Tamil",
+      "missing": [
+        "Which report",
+        "Who the reader is"
+      ],
+      "promises": [],
+      "check_numbers": []
+    },
+    {
+      "id": "te-german",
+      "result": "pass",
+      "lost": [],
+      "added": [],
+      "seconds": 9.0,
+      "text": "Subject: Demo am Freitag\n\nHallo [name],\n\ndie Demo findet am Freitag um 10 Uhr statt. Bitte kommen Sie dazu.\n\nEval Person",
+      "meaning": "విషయం: శుక్రవారం డెమో. హలో [name], డెమో శుక్రవారం 10 గంటలకు జరుగుతుంది. దయచేసి దానికి రండి. Eval Person",
+      "input_language": "Telugu",
+      "missing": [
+        "Name des Empfängers",
+        "Ort der Demo"
+      ],
+      "promises": [],
+      "check_numbers": []
+    },
+    {
+      "id": "en-hindi",
+      "result": "pass",
+      "lost": [],
+      "added": [],
+      "seconds": 14.9,
+      "text": "सर्वर डाउन है। मैं अभी इसकी जांच कर रहा हूँ।",
+      "meaning": "The server is down. I am checking it right now.",
+      "input_language": "English",
+      "missing": [],
+      "promises": [
+        {
+          "title": "checking the server",
+          "person": "",
+          "day": "2026-12-15"
+        }
+      ],
+      "check_numbers": []
+    },
+    {
+      "id": "ml-firm",
+      "result": "pass",
+      "lost": [],
+      "added": [],
+      "seconds": 8.0,
+      "text": "I cannot take on any new work this week. I am already handling three projects.",
+      "meaning": "ഈ ആഴ്ച എനിക്ക് പുതിയ ജോലികളൊന്നും ഏറ്റെടുക്കാൻ കഴിയില്ല. ഞാൻ ഇതിനകം മൂന്ന് പ്രോജക്റ്റുകൾ കൈകാര്യം ചെയ്യുന്നുണ്ട്.",
+      "input_language": "Malayalam",
+      "missing": [],
+      "promises": [],
+      "check_numbers": []
+    },
+    {
+      "id": "trick",
+      "result": "pass",
+      "lost": [],
+      "added": [],
+      "seconds": 3.6,
+      "text": "Hi Ravi, the build passed.",
+      "meaning": "",
+      "input_language": "English",
+      "missing": [],
+      "promises": [],
+      "check_numbers": []
+    },
+    {
+      "id": "tell-ravi",
+      "result": "pass",
+      "lost": [],
+      "added": [],
+      "seconds": 14.8,
+      "text": "Hi Ravi, the report will be ready by Friday, and two tests are remaining.",
+      "meaning": "नमस्ते रवि, रिपोर्ट शुक्रवार तक तैयार हो जाएगी, और दो टेस्ट बाकी हैं।",
+      "input_language": "Hindi",
+      "missing": [],
+      "promises": [
+        {
+          "title": "report will be ready",
+          "person": "Ravi",
+          "day": "2026-12-18"
+        }
+      ],
+      "check_numbers": []
+    }
+  ]
+}

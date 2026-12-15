@@ -1,0 +1,6 @@
+{
+  "appId": "com.aicareerassistant.app",
+  "appName": "AI Career Assistant",
+  "webDir": "dist-phone",
+  "plugins": { "LocalNotifications": { "iconColor": "#1F4FE0" } }
+}
