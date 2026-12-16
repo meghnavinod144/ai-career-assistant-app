@@ -5,6 +5,9 @@ import { native, stopRinging } from "./native.js";
 import { Landing, SignIn } from "./Landing.jsx";
 import { Icon, Logo, Problem, useTask } from "./ui.jsx";
 import Today from "./Today.jsx";
+import { Schedule } from "./Plans.jsx";
+import News from "./News.jsx";
+import Scene from "./Scene.jsx";
 import Setup from "./Setup.jsx";
 import Say from "./Say.jsx";
 import Meeting from "./Meeting.jsx";
@@ -12,9 +15,13 @@ import Chat from "./Chat.jsx";
 import Jobs from "./Jobs.jsx";
 import You from "./You.jsx";
 
-const PAGES = [["today", "Today"], ["say", "Say it"], ["meet", "Meeting"], ["chat", "Chat"], ["jobs", "Jobs"], ["you", "You"]];
+const PAGES = [["today", "Today"], ["schedule", "Schedule"], ["news", "News"], ["say", "Say it"], ["meet", "Meeting"], ["chat", "Chat"], ["jobs", "Jobs"], ["you", "You"]];
+
+// A phone shows five. Schedule and News are on Today there.
+const WIDE_ONLY = ["schedule", "news"];
 
 const TITLES = {
+  schedule: ["Your schedule", "Today and the next six days."], news: ["News in your field", "Up to three real stories a day, each with its source."],
   say: ["What do you want to say?", "Speak or type it roughly. You get a message you can send."],
   meet: ["Get ready for a meeting", "Give me your rough points. You get a script that fits your time."],
   chat: ["Ask me anything", "I already know your work and your plans."],
@@ -85,21 +92,24 @@ export default function App() {
   const pages = PAGES.filter(([id]) => id !== "jobs" || me.profile.job_search);
   return (
     <div className={`shell ${skyNow()} on-${page}`}>
+      <Scene />
       <header className="topbar"><div className="in">
         {page === "today" ? <Logo /> : <><button type="button" className="clear back phone" onClick={back}><Icon name="back" size={20} />Back</button><span className="desk"><Logo /></span></>}
         <nav aria-label="Main" className="menu">
           {pages.map(([id, name]) => (
-            <button key={id} type="button" className={id === "you" ? "phone" : ""} aria-current={page === id ? "page" : undefined} onClick={() => go(id)}><Icon name={id} /><span>{name}</span></button>
+            <button key={id} type="button" className={id === "you" ? "phone" : WIDE_ONLY.includes(id) ? "desk" : ""} aria-current={page === id ? "page" : undefined} onClick={() => go(id)}><Icon name={id === "schedule" ? "week" : id} /><span>{name}</span></button>
           ))}
         </nav>
-        {next && page !== "today" && <button type="button" className="nextchip" title={next.title} onClick={() => go("today")}>Next {untilText(next.time)}</button>}
+        {next && page !== "today" && <button type="button" className="nextchip" title={next.title} onClick={() => go("today")}><span>Next {untilText(next.time)}</span><b className="desk">{next.title}</b></button>}
         <button type="button" className="who desk" aria-current={page === "you" ? "page" : undefined} aria-label="Your settings" onClick={() => go("you")}><span className="face">{me.name[0].toUpperCase()}</span><span className="desk">{me.name.split(" ")[0]}</span></button>
       </div></header>
       <main>
-        {page !== "today" && <header className="sky band"><div className="in">
+        {page !== "today" && <header className="band"><div className="in">
           <button type="button" className="clear back desk" onClick={back}><Icon name="back" size={20} />Back</button>
           <h1>{TITLES[page][0]}</h1>{TITLES[page][1] && <p>{TITLES[page][1]}</p>}</div></header>}
         {page === "today" && <Today me={me} go={go} />}
+        {page === "schedule" && <Schedule me={me} go={go} />}
+        {page === "news" && <News me={me} go={go} />}
         {page === "say" && <Say me={me} />}
         {page === "meet" && <Meeting me={me} />}
         {page === "chat" && <Chat />}

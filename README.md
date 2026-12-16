@@ -5,11 +5,20 @@
 Most assistants tell you what's on your calendar. This one gets you ready for it. Before you start
 work it has read your day, prepared what to say in your meetings, and remembered what you promised.
 
+## See it work
+
+[![A preview of the app: the day, the news, the schedule and a finished message](docs/demo.gif)](docs/demo.mp4)
+
+**[Watch the full demo](docs/demo.mp4)** (2 minutes, with captions, no sound). It's the real app with real AI
+answers. The people, plans and news are samples, and the waiting time is shortened.
+
 ## What it does
 
 | Screen | What you get |
 |---|---|
-| **Today** | Meetings, deadlines and promises, a short briefing to read or hear, and up to 3 news items for your field |
+| **Today** | Meetings, deadlines and promises, a short briefing to read or hear, news, and updates that need you |
+| **Schedule** | Today and the next six days side by side. Paste a message, and it finds the plans inside |
+| **News** | Up to 3 stories a day on the topics you choose, each with its source |
 | **Say it** | Your words as a chat message, an email, or something to say aloud, in 20 languages. If you promise something, it offers to remind you |
 | **Meeting** | A short script sized to your minutes, plus questions they may ask |
 | **Chat** | An agent that knows your profile. Talk mode answers out loud |

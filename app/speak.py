@@ -61,7 +61,9 @@ class Meeting(BaseModel):
     opening: str
     points: list[str] = Field(description="The main points in order, as words to say")
     closing: str
-    meaning: str = Field(description="A short summary in the language of the user's notes")
+    meaning: str = Field(description="One short sentence to the user, in the language of their "
+                                     "notes, saying what they will cover. Write 'You will...', "
+                                     "never 'The user'")
     questions: list[Question] = Field(description="3 questions the other person may ask")
 
 

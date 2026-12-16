@@ -67,7 +67,9 @@ def choose(user_id: int, topics: str, about: str, language: str) -> list[dict]:
         "today: real changes, launches, rules or events in their field. Skip opinion, adverts, "
         "predictions, lists of trends or tips, share prices and repeats of one story. Choose none "
         "if nothing matters. You only know "
-        f"the headline, so add no detail. Write each line in {language}.",
+        "the headline, so add no detail. Report it as news about the world: never say or guess "
+        "that this person uses, owns or is affected by something, and don't write 'you' or "
+        f"'your'. Write each line in {language}.",
         f"THE PERSON\n{about}\nTopics: {topics}\n\nHEADLINES\n{listing}", Picks)
     # Matched by the headline itself. With numbers, the AI sometimes miscounted a long list and
     # put a sentence next to the wrong article.

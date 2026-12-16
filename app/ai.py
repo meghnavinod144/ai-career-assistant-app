@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import io
 import os
+import threading
 import time
 import wave
 from collections.abc import Callable
@@ -46,7 +47,11 @@ def _client() -> genai.Client:
     key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
     if not key:
         raise AIProblem("The AI isn't set up yet. Add GOOGLE_API_KEY to the .env file.")
-    return _open_client(key)
+    with _opening:  # two first questions at once must share one client
+        return _open_client(key)
+
+
+_opening = threading.Lock()
 
 
 @lru_cache(maxsize=1)

@@ -1,5 +1,7 @@
 """The whole server, with the AI replaced by a fake."""
 import io
+import time
+from concurrent.futures import ThreadPoolExecutor
 
 from docx import Document
 from fastapi.testclient import TestClient
@@ -259,3 +261,16 @@ def test_one_persons_wrong_codes_do_not_lock_out_others(monkeypatch):
         join("wrong", ip="1.1.1.1")
     assert join("made-up-code", ip="1.1.1.1").status_code == 429
     assert join("made-up-code", ip="2.2.2.2").status_code == 200
+
+
+def test_first_questions_at_the_same_time_share_one_connection(monkeypatch):
+    """A second client would close itself in the middle of its request."""
+    made = []
+    monkeypatch.setenv("GOOGLE_API_KEY", "made-up")
+    monkeypatch.setattr(ai.genai, "Client",
+                        lambda **_: (time.sleep(0.05), made.append(1), made)[2])
+    ai._open_client.cache_clear()
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(lambda _: ai._client(), range(4)))
+    ai._open_client.cache_clear()
+    assert len(made) == 1
