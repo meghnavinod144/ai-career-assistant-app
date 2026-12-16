@@ -7,9 +7,10 @@ work it has read your day, prepared what to say in your meetings, and remembered
 
 ## See it work
 
-[![A preview of the app: the day, the news, the schedule and a finished message](docs/demo.gif)](docs/demo.mp4)
+![The full demo of the app: the day, the news, the schedule and a finished message](docs/demo.gif)
 
-**[Watch the full demo](docs/demo.mp4)** (2 minutes, with captions, no sound). It's the real app with real AI
+This is the full demo, and it plays by itself. You can also **[download it in full HD](https://github.com/meghnavinod144/ai-career-assistant-app/raw/main/docs/demo.mp4)**
+(2 minutes, with captions, no sound). It's the real app with real AI
 answers. The people, plans and news are samples, and the waiting time is shortened.
 
 ## What it does
